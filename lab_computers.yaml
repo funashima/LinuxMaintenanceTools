@@ -1,0 +1,16 @@
+machines:
+  - name: lab01
+    host: lab01.local
+    user: hiroki
+    port: 22
+
+  - name: lab02
+    host: lab02.local
+    user: hiroki
+    port: 22
+
+  - name: lab03
+    host: lab03.local
+    user: hiroki
+    port: 22
+
