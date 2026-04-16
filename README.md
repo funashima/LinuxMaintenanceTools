@@ -67,6 +67,36 @@ A PyQt6 tool to browse installed packages, query PyPI for all available versions
 
 ---
 
+### 5. Centralized Lab Computer Management
+
+A PyQt6 tool for managing multiple lab computers through SSH from a single GUI. It loads a host list from `~/lab_computers.yaml`, displays the registered machines, and executes commands sequentially on each remote host. Designed for small lab environments where the machines are already reachable by SSH public-key authentication.
+
+It supports interactive input for commands that require responses, such as `sudo` password prompts or `yes/no` confirmations, while avoiding logging the actual input text. Useful for applying common maintenance commands, installing shared packages, checking machine status, and keeping reproducible logs of what was executed on each host.
+
+**Key features**
+
+* Load remote host definitions from `~/lab_computers.yaml`
+* Display registered machines and per-host execution status
+* Execute shell commands sequentially over SSH
+* Support interactive input for `sudo`, password prompts, and confirmations
+* Hide interactive input contents from GUI output and saved logs
+* Dry-run preview showing the exact SSH commands to be executed
+* Per-host success / failure / stopped / not-run summary
+* Automatic timestamped log saving under `~/lab_management_logs/`
+* Manual log export from the GUI
+* Designed for small lab-scale maintenance rather than large-scale configuration management
+
+**Suggested use cases**
+
+* Install common packages across lab machines
+* Run `apt update` / `apt upgrade` checks sequentially
+* Verify hostnames, OS versions, disk usage, or package states
+* Apply small maintenance commands to several student PCs
+* Keep execution logs for later troubleshooting
+* Manage a small group of machines without introducing a full Ansible setup
+
+---
+
 ## Requirements
 
 * Python **3.10+** (3.11+ recommended)
@@ -81,10 +111,15 @@ A PyQt6 tool to browse installed packages, query PyPI for all available versions
   * `pip-review`
   * `packaging`
 
+* For centralized_management:
+
+  * `python3-yaml`
+  * `ssh-client`
 Example:
 
 ```bash
 python -m pip install PyQt6 networkx matplotlib packaging pip-review
+sudo apt install python3-yaml ssh-client
 ```
 
 (Install `cudf` / `cugraph` only if your environment supports it.)
@@ -100,6 +135,7 @@ python DepAtlas.py
 python Pacifica.py
 python PipLens.py
 python PipVersionManager.py
+python centralized_management.py
 ```
 
 On Ubuntu/Debian, **Pacifica** will ask for your sudo password in a dialog before running `apt-get ...`. Keep in mind that upgrading or autoremove can actually change the system.
@@ -112,6 +148,7 @@ On Ubuntu/Debian, **Pacifica** will ask for your sudo password in a dialog befor
 * `Pacifica.py` — apt GUI for lab machines
 * `PipLens.py` — pip-review GUI
 * `PipVersionManager.py` — per-package, per-version installer/visualizer
+* `centralized_management.py` - Centralized management lab machines for administrator
 
 You can keep them all in one public repo and run only what you need.
 
