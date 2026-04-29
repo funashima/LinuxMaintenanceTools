@@ -1,0 +1,50 @@
+cabal-version:      3.8
+name:               pacifica-tui
+version:            0.2.0.0
+synopsis:           A small Brick-based TUI frontend for APT upgrades
+license:            BSD-3-Clause
+build-type:         Simple
+
+library
+  exposed-modules:
+      Pacifica.App
+    , Pacifica.AptCommand
+    , Pacifica.AptParser
+    , Pacifica.Event
+    , Pacifica.Process
+    , Pacifica.Types
+    , Pacifica.UI
+    , Pacifica.Version
+  hs-source-dirs:   src
+  default-language: Haskell2010
+  ghc-options:      -Wall
+  build-depends:
+      base >= 4.18 && < 5
+    , brick >= 2.0
+    , containers
+    , mtl
+    , process
+    , text
+    , vector
+    , vty
+    , vty-crossplatform
+
+executable pacifica-tui
+  main-is:          Main.hs
+  hs-source-dirs:   app
+  default-language: Haskell2010
+  ghc-options:      -Wall -threaded
+  build-depends:
+      base >= 4.18 && < 5
+    , pacifica-tui
+
+test-suite pacifica-tui-tests
+  type:             exitcode-stdio-1.0
+  main-is:          Spec.hs
+  hs-source-dirs:   test
+  default-language: Haskell2010
+  ghc-options:      -Wall
+  build-depends:
+      base >= 4.18 && < 5
+    , pacifica-tui
+    , text
